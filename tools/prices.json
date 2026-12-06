@@ -1,0 +1,19 @@
+{
+  "_comment": "Vul prijzen in euro per m2 excl. btw in (bv. 42). null = geen prijs tonen. Daarna: python3 tools/apply_prices.py",
+  "prices": {
+    "ardesia-grigio": null,
+    "arenaria-grigio": null,
+    "canneto-bianco": null,
+    "lamella-bianco": null,
+    "onda-antracite": null,
+    "quadro-antracite": null,
+    "quadro-bianco": null,
+    "roccia-bianco": null,
+    "scaglia-bianco": null,
+    "tegola-bianco": null,
+    "tessuto-sabbia": null,
+    "travertino-argento": null,
+    "travertino-avorio": null,
+    "travertino-rosso": null
+  }
+}

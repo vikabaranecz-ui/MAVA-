@@ -480,4 +480,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mavasurface.com/en/products/tessuto-sabbia"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mavasurface.com/en/products/tessuto-sabbia"/>
   </url>
+<url><loc>https://mavasurface.com/en/installation-guide</loc><xhtml:link rel="alternate" hreflang="en" href="https://mavasurface.com/en/installation-guide"/><xhtml:link rel="alternate" hreflang="nl" href="https://mavasurface.com/nl/plaatsingsgids"/><xhtml:link rel="alternate" hreflang="fr" href="https://mavasurface.com/fr/guide-de-pose"/></url>
+<url><loc>https://mavasurface.com/nl/plaatsingsgids</loc><xhtml:link rel="alternate" hreflang="en" href="https://mavasurface.com/en/installation-guide"/><xhtml:link rel="alternate" hreflang="nl" href="https://mavasurface.com/nl/plaatsingsgids"/><xhtml:link rel="alternate" hreflang="fr" href="https://mavasurface.com/fr/guide-de-pose"/></url>
+<url><loc>https://mavasurface.com/fr/guide-de-pose</loc><xhtml:link rel="alternate" hreflang="en" href="https://mavasurface.com/en/installation-guide"/><xhtml:link rel="alternate" hreflang="nl" href="https://mavasurface.com/nl/plaatsingsgids"/><xhtml:link rel="alternate" hreflang="fr" href="https://mavasurface.com/fr/guide-de-pose"/></url>
 </urlset>
