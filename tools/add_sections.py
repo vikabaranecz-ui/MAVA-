@@ -17,7 +17,7 @@ import json
 import re
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parent.parent / "src"
+SRC = Path(__file__).resolve().parent.parent
 ARROW = ('<svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" '
          'fill="none" stroke="currentColor" stroke-width="1.5"/></svg>')
 
