@@ -648,3 +648,62 @@ tbody tr:last-child .hl { border-bottom-color: var(--ink); }
 .story__list li { padding: 10px 0; border-bottom: 1px solid rgba(29,28,26,.1); }
 .story__side p { line-height: 1.7; }
 @media (max-width: 900px) { .story { grid-template-columns: 1fr; } }
+
+/* ───────────────────────────────────────────────────────────
+   Added sections: suitability, install details, calculator,
+   full FAQ, services
+   ─────────────────────────────────────────────────────────── */
+.fit { padding-block: clamp(90px, 11vw, 150px) 0; }
+.fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); }
+.fit-col .ticks { margin-top: 0; }
+.crosses { list-style: none; padding: 0; margin: 0; }
+.crosses li { position: relative; padding: 14px 0 14px 32px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.crosses li:last-child { border-bottom: 1px solid var(--line); }
+.crosses li::before, .crosses li::after { content: ''; position: absolute; left: 4px; top: 25px; width: 13px; height: 1.3px; background: var(--muted); transform: rotate(45deg); }
+.crosses li::after { transform: rotate(-45deg); }
+.crosses strong { font-weight: 500; }
+.crosses span { color: var(--ink-2); font-size: 15px; }
+.fit-note { margin-top: 40px; padding: 26px 30px; background: var(--paper-2); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
+
+.install-details { margin-top: clamp(60px, 8vw, 110px); }
+.details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
+.detail { border-top: 1px solid var(--line); padding: 22px 0 30px; }
+.detail h3 { font: 400 1.45rem/1.1 var(--serif); margin-bottom: 10px; }
+.detail p { color: var(--ink-2); font-size: 15px; margin: 0; }
+.details-note { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+.calc { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: start; padding-block: clamp(90px, 11vw, 150px) 0; }
+.calc-box { background: var(--paper-2); padding: clamp(24px, 3.5vw, 44px); display: grid; gap: 20px; }
+.calc-box label { display: grid; gap: 8px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.calc-box input, .calc-box select { font: 400 17px/1.3 var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; letter-spacing: 0; text-transform: none; }
+.calc-box input:focus, .calc-box select:focus { border-color: var(--ink); outline: none; }
+.calc-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-block: 1px solid var(--line); padding-block: 20px; }
+.calc-out div { display: grid; gap: 6px; }
+.calc-out strong { font: 400 clamp(2rem, 3.4vw, 2.8rem)/1 var(--serif); }
+.calc-out span { font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+.calc-box .btn { justify-self: start; }
+.calc-note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.faq-full { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(40px, 6vw, 100px); padding-block: clamp(90px, 11vw, 150px); }
+.faq-full__head p:not(.eyebrow) { color: var(--ink-2); margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.faq-full .faq summary { font-size: 17px; }
+
+.services { padding-block: clamp(90px, 11vw, 150px); }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
+.svc { border-top: 1px solid var(--ink); padding-top: 30px; }
+.svc .b-ico { color: var(--sand-d); }
+.svc h3 { font: 400 1.6rem/1.1 var(--serif); margin-bottom: 12px; }
+.svc p { color: var(--ink-2); margin: 0; font-size: 15.5px; max-width: 38ch; }
+.home-faq { margin-top: clamp(60px, 8vw, 100px); display: grid; grid-template-columns: 1fr 1.4fr; gap: 0 clamp(40px, 6vw, 100px); align-items: start; }
+.home-faq .link-arrow { grid-column: 2; justify-self: start; margin-top: 24px; }
+
+@media (max-width: 900px) {
+  .fit-grid, .calc, .faq-full, .home-faq { grid-template-columns: 1fr; }
+  .details-grid, .svc-grid { grid-template-columns: 1fr 1fr; }
+  .home-faq .link-arrow { grid-column: auto; }
+  .svc { padding-bottom: 30px; }
+}
+@media (max-width: 600px) {
+  .details-grid, .svc-grid { grid-template-columns: 1fr; }
+  .calc-out { grid-template-columns: 1fr 1fr; }
+}

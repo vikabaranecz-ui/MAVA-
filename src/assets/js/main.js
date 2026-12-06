@@ -261,6 +261,12 @@
       const msg = form.elements.message;
       if (!msg.value) msg.value = `${productBySlug[pre].n}\n`;
     }
+    // prefill from calculator / advice links: ?area=24&topic=quote|advice
+    const area = parseFloat(q.get('area'));
+    if (area > 0 && form.elements.area && !form.elements.area.value) form.elements.area.value = Math.round(area);
+    const reqBoxes = form.querySelectorAll('input[name="request"]');
+    const topicIdx = { quote: 1, advice: 2 }[q.get('topic')];
+    if (topicIdx !== undefined && reqBoxes[topicIdx]) reqBoxes[topicIdx].checked = true;
     const setStatus = (kind) => {
       status.textContent = status.dataset[kind];
       status.className = `form-status ${kind === 'error' ? 'is-err' : 'is-ok'}`;
@@ -366,6 +372,26 @@
     const f = $('[data-form]');
     if (f.elements.name.value.trim() && f.elements.privacy.checked) track('generate_lead', { samples: f.elements.samples?.value || '' });
   });
+
+  /* ── panel calculator ───────────────────────────────────── */
+  const calc = $('[data-calc]');
+  if (calc) {
+    const PANEL_M2 = 0.72, KG_M2 = 4.5;
+    const fmt = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 1 });
+    const run = () => {
+      const area = Math.max(0, parseFloat(calc.elements.area.value.replace(',', '.')) || 0);
+      const waste = parseFloat(calc.elements.waste.value) / 100;
+      const panels = Math.ceil((area * (1 + waste)) / PANEL_M2);
+      const m2 = panels * PANEL_M2;
+      $('[data-calc-panels]', calc).textContent = panels;
+      $('[data-calc-m2]', calc).textContent = fmt.format(m2);
+      $('[data-calc-kg]', calc).textContent = `±${Math.round(m2 * KG_M2)}`;
+      const cta = $('[data-calc-cta]', calc);
+      cta.href = `${calc.dataset.contact}?topic=quote${area ? `&area=${Math.round(area)}` : ''}`;
+    };
+    calc.addEventListener('input', run);
+    run();
+  }
 
   /* ── misc ───────────────────────────────────────────────── */
   $$('[data-year]').forEach((y) => (y.textContent = new Date().getFullYear()));
